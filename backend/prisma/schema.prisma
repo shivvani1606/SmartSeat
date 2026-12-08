@@ -1,10 +1,99 @@
-generator client { provider = "prisma-client-js" }
-datasource db { provider = "postgresql" url = env("DATABASE_URL") }
-model Admin { id String @id @default(cuid()) name String email String @unique passwordHash String createdAt DateTime @default(now()) }
-model Student { id String @id @default(cuid()) registerNo String @unique name String department String year Int examLinks ExamStudent[] allocations Allocation[] createdAt DateTime @default(now()) }
-model Room { id String @id @default(cuid()) name String @unique building String rows Int columns Int capacity Int unavailableSeats RoomUnavailableSeat[] examLinks ExamRoom[] allocations Allocation[] }
-model RoomUnavailableSeat { id String @id @default(cuid()) roomId String seatRow Int seatColumn Int room Room @relation(fields:[roomId],references:[id],onDelete:Cascade) @@unique([roomId,seatRow,seatColumn]) }
-model Exam { id String @id @default(cuid()) name String subjectCode String examDate DateTime startTime String endTime String session String @default("FN") students ExamStudent[] rooms ExamRoom[] allocations Allocation[] createdAt DateTime @default(now()) }
-model ExamStudent { id String @id @default(cuid()) examId String studentId String exam Exam @relation(fields:[examId],references:[id],onDelete:Cascade) student Student @relation(fields:[studentId],references:[id],onDelete:Cascade) @@unique([examId,studentId]) }
-model ExamRoom { id String @id @default(cuid()) examId String roomId String exam Exam @relation(fields:[examId],references:[id],onDelete:Cascade) room Room @relation(fields:[roomId],references:[id],onDelete:Cascade) @@unique([examId,roomId]) }
-model Allocation { id String @id @default(cuid()) examId String studentId String roomId String seatRow Int seatColumn Int exam Exam @relation(fields:[examId],references:[id],onDelete:Cascade) student Student @relation(fields:[studentId],references:[id],onDelete:Cascade) room Room @relation(fields:[roomId],references:[id],onDelete:Cascade) @@unique([examId,studentId]) @@unique([examId,roomId,seatRow,seatColumn]) @@index([examId,roomId]) }
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model Student {
+  id          String         @id @default(cuid())
+  registerNo  String         @unique
+  name        String
+  department  String
+  year        Int
+  examLinks   ExamStudent[]
+  allocations Allocation[]
+  createdAt   DateTime       @default(now())
+}
+
+model Room {
+  id               String                @id @default(cuid())
+  name             String                @unique
+  building         String
+  rows             Int
+  columns          Int
+  capacity         Int
+  unavailableSeats RoomUnavailableSeat[]
+  examLinks        ExamRoom[]
+  allocations      Allocation[]
+}
+
+model RoomUnavailableSeat {
+  id         String @id @default(cuid())
+  roomId     String
+  seatRow    Int
+  seatColumn Int
+  room       Room   @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, seatRow, seatColumn])
+}
+
+model Exam {
+  id          String        @id @default(cuid())
+  name        String
+  subjectCode String
+  examDate    DateTime
+  startTime   String
+  endTime     String
+  session     String        @default("FN")
+  students    ExamStudent[]
+  rooms       ExamRoom[]
+  allocations Allocation[]
+  createdAt   DateTime      @default(now())
+}
+
+model ExamStudent {
+  id        String  @id @default(cuid())
+  examId    String
+  studentId String
+  exam      Exam    @relation(fields: [examId], references: [id], onDelete: Cascade)
+  student   Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([examId, studentId])
+}
+
+model ExamRoom {
+  id     String @id @default(cuid())
+  examId String
+  roomId String
+  exam   Exam   @relation(fields: [examId], references: [id], onDelete: Cascade)
+  room   Room   @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@unique([examId, roomId])
+}
+
+model Allocation {
+  id         String @id @default(cuid())
+  examId     String
+  studentId  String
+  roomId     String
+  seatRow    Int
+  seatColumn Int
+  exam       Exam   @relation(fields: [examId], references: [id], onDelete: Cascade)
+  student    Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  room       Room   @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@unique([examId, studentId])
+  @@unique([examId, roomId, seatRow, seatColumn])
+  @@index([examId, roomId])
+}
