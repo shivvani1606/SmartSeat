@@ -54,12 +54,3 @@ EC001,Student Three,ECE,2
 - Allocations: `POST /api/allocations/generate/:examId`, `GET /api/allocations/exam/:examId`, `GET /api/allocations/lookup/:registerNo`, `GET /api/allocations/report/:examId`
 
 All endpoints except health and login require a bearer token.
-
-## Confirm with internship mentor
-1. Allocation order: register number, department, subject or another rule?
-2. Should same-department students be separated? Which adjacency directions apply?
-3. Can one hall host multiple exams in the same session?
-4. Are halls selected manually or assigned automatically?
-5. Are the users administrators only, or also invigilators and students?
-
-PDF/Excel export, advanced constraint solving, audit logs and production deployment hardening remain future milestones.
