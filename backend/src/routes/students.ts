@@ -28,7 +28,7 @@ function normalizeHeader(value: unknown) {
 }
 function normalizeRows(input: Record<string, unknown>[]) {
   const aliases: Record<string, string[]> = {
-    registerNo: ["registerno", "regno", "register", "register_number", "studentid", "rollno", "rollnumber"],
+    registerNo: ["registerno", "regno", "register", "register_number", "registernumber", "studentid", "rollno", "rollnumber"],
     name: ["name", "studentname", "fullname"],
     department: ["department", "dept", "branch", "programme", "program"],
     year: ["year", "studyyear", "academicyear", "yearofstudy"],
