@@ -7,6 +7,14 @@ type Candidate = {
   subjectCode: string;
 };
 
+type Placement = {
+  examId: string;
+  studentId: string;
+  roomId: string;
+  seatRow: number;
+  seatColumn: number;
+};
+
 export async function allocateExam(examId: string) {
   const exam = await prisma.exam.findUnique({
     where: { id: examId },
@@ -54,12 +62,12 @@ export async function allocateExam(examId: string) {
     throw Object.assign(new Error(`Insufficient usable capacity: ${candidates.length} students need seats, but only ${slots.length} are available. No allocations were created.`), { status: 400 });
   }
 
-  // Greedy constrained placement: each seat is checked against the immediately
-  // preceding seat in its row. A row starts fresh; room boundaries never connect.
+  // Each placement carries its examId because Prisma requires it for createMany.
+  // Adjacency is checked between consecutive usable seats within each row.
   const remaining = [...candidates].sort((a, b) => a.registerNo.localeCompare(b.registerNo));
-  const placements: { studentId: string; roomId: string; seatRow: number; seatColumn: number }[] = [];
+  const placements: Placement[] = [];
   let previous: Candidate | null = null;
-  let previousSlot: typeof slots[number] | null = null;
+  let previousSlot: (typeof slots)[number] | null = null;
 
   for (const slot of slots) {
     if (placements.length === candidates.length) break;
@@ -77,7 +85,7 @@ export async function allocateExam(examId: string) {
     }
 
     const [candidate] = remaining.splice(candidateIndex, 1);
-    placements.push({ studentId: candidate.id, ...slot });
+    placements.push({ examId, studentId: candidate.id, ...slot });
     previous = candidate;
     previousSlot = slot;
   }
