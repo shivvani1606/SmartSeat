@@ -19,7 +19,8 @@ const upload = multer({
   limits: { fileSize: 10 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
     const allowed = /\.(csv|xlsx|xls|pdf|docx)$/i.test(file.originalname);
-    const error = allowed ? null : Object.assign(new Error("Unsupported file type. Upload CSV, Excel, PDF or Word (.docx)."), { status: 400 });\n    cb(error, allowed);
+    const error = allowed ? null : Object.assign(new Error("Unsupported file type. Upload CSV, Excel, PDF or Word (.docx)."), { status: 400 });
+    cb(error, allowed);
   },
 });
 
