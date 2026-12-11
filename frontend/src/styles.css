@@ -53,26 +53,3 @@ tr:hover td{background:#fbfaff}
 .login .brand svg{color:#159c91}
 .list{border-color:#eeecf6}
 @media(max-width:700px){.hero{padding:24px}.hero h2{font-size:25px}.main header h1{font-size:24px}}
-
-
-/* Immersive 3D-style examination hall seating */
-.seat-stage{position:relative;margin:22px 0 26px;padding:18px 18px 24px;border:1px solid #e4e0f5;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#e8e5ff 0%,#f8f7ff 58%,#f1f7fa 100%);perspective:1100px;overflow:hidden}
-.seat-stage:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 44px,#7668b00b 45px 46px);pointer-events:none}
-.seat-stage-label{position:relative;z-index:1;width:max-content;max-width:100%;margin:0 auto 18px;padding:7px 15px;border-radius:30px;background:#30256d;color:#fff;font-size:9px;font-weight:800;letter-spacing:1.4px;text-align:center;box-shadow:0 5px 15px #30256d25}
-.seat-stage-back{margin:18px auto 0;background:#e9e6f7;color:#62588d;box-shadow:none}
-.seat-grid-3d{position:relative;z-index:1;gap:clamp(5px,.9vw,11px);padding:12px 10px 20px;transform:rotateX(13deg);transform-style:preserve-3d;transform-origin:center top}
-.seat-grid-3d .seat{position:relative;min-width:0;min-height:clamp(43px,5vw,62px);padding:5px 2px;border-radius:9px 9px 6px 6px;font-size:clamp(7px,.7vw,10px);font-weight:800;line-height:1.2;overflow:visible;transform:translateZ(7px);box-shadow:0 7px 0 #d8d5e7,0 10px 13px #28204b18;transition:transform .18s,box-shadow .18s}
-.seat-grid-3d .seat:after{content:"";position:absolute;left:8%;right:8%;bottom:-7px;height:8px;border-radius:0 0 6px 6px;background:#c9c5dc;transform:translateZ(-2px);z-index:-1}
-.seat-grid-3d .seat.occupied{background:linear-gradient(150deg,#d9fff0,#aee9d8);border:1px solid #83d6c0;color:#155c52;box-shadow:0 7px 0 #72bca9,0 10px 15px #1a75651c}
-.seat-grid-3d .seat.occupied:after{background:#64aa9b}
-.seat-grid-3d .seat.blocked{background:repeating-linear-gradient(135deg,#ffe8ee,#ffe8ee 6px,#ffd9e3 6px,#ffd9e3 12px);border:1px dashed #df8ba3;color:#a43e61;box-shadow:0 7px 0 #e7b7c5,0 10px 12px #7d294015}
-.seat-grid-3d .seat.blocked:after{background:#d99bad}
-.seat-grid-3d .seat:not(.occupied):not(.blocked){background:linear-gradient(150deg,#fff,#eae8f5);color:#817c9b}
-.seat-grid-3d .seat:not(.occupied):not(.blocked):after{background:#d6d3e4}
-.seat-grid-3d .seat:hover{z-index:3;transform:translateY(-5px) translateZ(18px) scale(1.07);box-shadow:0 10px 0 #b8b2d3,0 18px 24px #28204b25}
-.seat-legend{position:relative;z-index:1;display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:4px 0 8px;color:#625d80;font-size:10px;font-weight:700}
-.seat-legend span{display:flex;align-items:center;gap:7px}
-.legend-seat{display:inline-block;width:13px;height:13px;border-radius:4px;background:#eae8f5;border:1px solid #d6d2e6}
-.legend-seat.occupied{background:#bceedd;border-color:#83d6c0}
-.legend-seat.blocked{background:#ffdce5;border:1px dashed #df8ba3}
-@media(max-width:700px){.seat-stage{padding:12px 7px}.seat-grid-3d{gap:4px;padding:8px 2px 15px}.seat-grid-3d .seat{min-height:38px;font-size:6px}.seat-legend{gap:10px}}
